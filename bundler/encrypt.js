@@ -10,6 +10,11 @@ export async function encrypt() {
 	const failed = 'Unable to encrypt. Is Stallion running in Cavalry?'
 	spinner.start()
 	try {
+		const port = process.env.STALLION_PORT || '8080'
+		const portNum = parseInt(port, 10)
+		if (isNaN(portNum) || portNum < 1 || portNum > 65535) {
+			throw new Error(`Invalid STALLION_PORT: ${port}`)
+		}
 		const entryPoints = globSync('build/*.js')
 		if (!entryPoints.length) {
 			throw new Error('No scripts found in build folder')
@@ -29,7 +34,7 @@ export async function encrypt() {
         })()
         `
 		const path = await temporaryWrite(script, { extension: 'js' })
-		const res = await fetch('http://127.0.0.1:8080/post', {
+		const res = await fetch(`http://127.0.0.1:${portNum}/post`, {
 			method: 'POST',
 			body: JSON.stringify({ path }),
 		})

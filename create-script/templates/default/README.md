@@ -194,6 +194,12 @@ By default the bundler exposes:
 
 All variables in a `.env` file will be exposed to all JavaScript or TypeScript files in the `src` folder.
 
+### Bundler Configuration
+
+The following environment variables configure the bundler itself:
+
+-   `STALLION_PORT` - Port for the Stallion server used during encryption (default: `8080`)
+
 > [!CAUTION]
 > Never commit a `.env` file to the repo. This may leak your secrets. Use a `.env.example` to note the env variables that are used in the code, without their values.
 
